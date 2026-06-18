@@ -13,19 +13,20 @@ import { CartProvider, useCart, type Product } from "@/lib/cart";
 
 import heroImg from "@/assets/heroImg.jpg";
 import storyImg from "@/assets/storyImg.jpg";
-import hibiscusVideoAsset from "@/assets/hibiscus-extraction.mp4";
+import hibiscusVideoAsset from "/reel3.mp4";
 
-import productColorKit from "@/assets/productColorKit.jpg";
-import productJojoba from "@/assets/productJojoba.jpg";
-import productShampoo from "@/assets/productShampoo.jpg";
+import productColorKit from "/image-kit.png";
+import productJojoba from "/flower-oil.png";
+import productShampoo from "/hair-cleanser.jpg";
 
-import productMoringa from "@/assets/productMoringa.jpg";
-import productColorSecure from "@/assets/productColorSecure.jpg";
-import productHibiscusOil from "@/assets/productHibiscusOil.jpg";
+import productMoringa from "/morninga-oil.jpg";
+import productColorSecure from "/hair-cleanser2.jpg";
+import productHibiscusOil from "/seed-oil.jpg";
+import Cervical from '/Cervical-image.png'
 
-import logo from "@/assets/logo.png";
+import logo from "/logo.png";
 
-import heroVideoAsset from "@/assets/hero-botanicals.mp4"
+import heroVideoAsset from "/hero-reel.mp4"
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "From a Tokyo laboratory to Indian soil — PlantPure crafts 100% natural, chemical-free hair colour and skincare with henna, indigo, hibiscus and botanical oils.",
+          "From a Japan laboratory to Indian soil — PlantPure crafts 100% natural, chemical-free hair colour and skincare with henna, indigo, hibiscus and botanical oils.",
       },
       { property: "og:title", content: "PlantPure — Pure. Powerful. Naturally Beautiful." },
       {
@@ -51,7 +52,7 @@ const PRODUCTS: Product[] = [
   {
     id: "color-kit",
     name: "Natural Hair Coloring Kit",
-    tagline: "Henna · Indigo · Hibiscus Oil",
+    tagline: "Henna Powder, Indigo Powder, Hibiscus Oil",
     price: 900,
     image: productColorKit,
     rating: 5,
@@ -60,7 +61,7 @@ const PRODUCTS: Product[] = [
   {
     id: "cleansing-cleanser",
     name: "Cleansing & Nourishing Hair Cleanser",
-    tagline: "Sulfate-free daily wash",
+    tagline: "Rosemary, Saw Palmetto, Hibiscus",
     price: 340,
     originalPrice: 680,
     image: productShampoo,
@@ -70,7 +71,7 @@ const PRODUCTS: Product[] = [
   {
     id: "color-secure-cleanser",
     name: "Color Secure Hair Cleanser",
-    tagline: "Protects natural colour",
+    tagline: "Rosemary, Saw Palmetto, Hibiscus",
     price: 340,
     originalPrice: 680,
     image: productColorSecure,
@@ -79,28 +80,38 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "jojoba",
-    name: "Organic Cold-Pressed Jojoba Seed Oil",
-    tagline: "Lightweight scalp serum",
-    price: 375,
+    name: "Hibiscus Flower Oil",
+    tagline: "Hibiscus Flower Extract, Black Sesame Seed Oil, Fenugreek Seed Extract, Rose Oil",
+    price: 680,
     image: productJojoba,
     rating: 5,
     reviews: 94,
   },
   {
     id: "moringa",
-    name: "Moringa Oil",
-    tagline: "Restorative skin elixir",
-    price: 350,
+    name: "Organic Cold-Pressed Jojoba Seed Oil",
+    tagline: "100% Pure Cold-Pressed Jojoba Oil",
+    price: 375,
     image: productMoringa,
     rating: 5,
     reviews: 61,
   },
   {
     id: "hibiscus-oil",
-    name: "Hibiscus Flower Oil",
-    tagline: "Hair serum & shine",
-    price: 680,
+    name: "Moringa Oil",
+    tagline: "Cold-Pressed Moringa Oil",
+    price: 350,
     image: productHibiscusOil,
+    rating: 5,
+    reviews: 88,
+  },
+
+    {
+    id: "hibiscus-oil",
+    name: "Cervical & back Pain Oil",
+    tagline: "Herbal Oil",
+    price: 680,
+    image: Cervical,
     rating: 5,
     reviews: 88,
   },
@@ -234,7 +245,7 @@ function HomePage() {
 function ChapterNav() {
   const chapters = [
     { id: "hero", num: "01", label: "Devised in Japan" },
-    { id: "chapters", num: "02", label: "Tokyo, 2014" },
+    { id: "chapters", num: "02", label: "Japan, 2014" },
     { id: "story", num: "05", label: "The Promise" },
     { id: "ritual", num: "06", label: "The Ritual" },
     { id: "testimonial", num: "07", label: "The Voices" },
@@ -439,14 +450,14 @@ function Hero() {
           </div>
         </div>
         <div className="relative animate-fade-up">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-[var(--sage)]/10">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-3xl ">
             <video
-              src={heroVideoAsset.url}
+              src={heroVideoAsset}
               autoPlay
               muted
               loop
               playsInline
-              poster={heroImg}
+              
               className="absolute inset-0 h-full w-full object-cover animate-ken-burns"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent" />
@@ -462,7 +473,7 @@ function Hero() {
             <p className="font-serif text-base italic leading-snug">
               "Covers my greys, calmed my scalp, gave me back the bounce."
             </p>
-            <p className="mt-3 text-[10px] uppercase tracking-[0.2em] opacity-80">— Aiko M., Tokyo</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.2em] opacity-80">— Aiko M., Japan</p>
           </div>
         </div>
       </div>
@@ -476,11 +487,11 @@ function Marquee() {
     "No PPD",
     "No Ammonia",
     "Devised in Japan",
-    "Rooted in India",
+    "Proudly Crafted in India",
     "Henna · Indigo · Hibiscus",
     "Cruelty-Free",
     "Vegan",
-    "5,000+ Women Converted",
+    "5,000+ Women Transitioned",
   ];
   const loop = [...phrases, ...phrases];
   return (
@@ -499,9 +510,9 @@ function Marquee() {
 
 function Chapters() {
   const chapters = [
-    { num: "02", title: "Tokyo, 2014", body: "A formulation devised in Japan, perfected over a decade in salons across Shibuya and Ginza." },
-    { num: "03", title: "5,000 Women", body: "Successfully converted from chemical colouring to 100% natural — without sacrificing coverage or shine." },
-    { num: "04", title: "Rooted in India", body: "Brought home to Indian soil — to the henna fields of Rajasthan and the hibiscus gardens of Kerala." },
+    { num: "02", title: "Japan, 2014", body: "A formulation devised in Japan, perfected over a decade in salons across Shibuya and Ginza." },
+    { num: "03", title: "5,000 Women", body: "Successfully transitioned from chemical colouring to 100% natural — without sacrificing coverage or shine." },
+    { num: "04", title: "Proudly Crafted in India", body: "Brought home to Indian soil — to the henna fields of Rajasthan and the hibiscus gardens of Kerala." },
   ];
   return (
     <section id="chapters" className="border-y border-border bg-[var(--cream)] px-5 py-16 md:px-8 md:py-20">
@@ -526,12 +537,12 @@ function Story() {
       <div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2 md:gap-20">
         <div className="relative overflow-hidden rounded-3xl">
           <video
-            src={hibiscusVideoAsset.url}
+            src={hibiscusVideoAsset}
             autoPlay
             muted
             loop
             playsInline
-            poster={storyImg}
+           
             className="aspect-square w-full object-cover animate-ken-burns"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-foreground/50 via-transparent to-transparent" />
@@ -560,7 +571,7 @@ function Story() {
             That is the entire story — and the only promise we make.
           </p>
           <div className="grid grid-cols-3 gap-6 pt-6">
-            <Stat value="5,000+" label="Women converted" />
+            <Stat value="5,000+" label="Women Transitioned" />
             <Stat value="0%" label="PPD / ammonia" />
             <Stat value="10" label="Years perfected" />
           </div>
@@ -583,21 +594,21 @@ function Ritual() {
   const steps = [
     {
       n: "I",
-      title: "Henna",
-      sub: "Lawsonia inermis",
-      body: "Triple-sifted, microfine powder from Rajasthan. The base layer — warm copper that binds to the cuticle without lifting it.",
+      title: "Henna Powder – 100gm",
+      sub: "",
+      body: "Triple Filtered Henna Powder is a traditional Ayurvedic ingredient that naturally conditions hair, enhances texture and shine, and helps maintain a healthy scalp with its antifungal and antibacterial properties, supporting stronger and healthier hair growth.",
     },
     {
       n: "II",
-      title: "Indigo",
-      sub: "Indigofera tinctoria",
-      body: "Deepens henna's copper into rich chestnut and natural black. The traditional Japanese two-step that gives grey coverage without grey results.",
+      title: "Indigo Powder – 100gm",
+      sub: "",
+      body: "Helps provide rich natural color and effective grey coverage without chemical dyes. It enhances the appearance of thicker, fuller and more voluminous hair.",
     },
     {
       n: "III",
-      title: "Hibiscus Oil",
-      sub: "Hibiscus rosa-sinensis",
-      body: "The conditioning finish. Seals the colour, softens the strand, and leaves hair with the shine that synthetic dye can only imitate.",
+      title: "Hibiscus Oil – 30ml",
+      sub: "",
+      body: "Made with Hibiscus Flower Extract, Black Sesame Seed Oil, Fenugreek Seed Extract and Rose Oil. It deeply nourishes the scalp and hair while improving softness, shine and manageability.",
     },
   ];
   return (
@@ -1024,7 +1035,7 @@ function Footer() {
               className="h-12 w-auto brightness-0 invert opacity-95 transition-opacity hover:opacity-100"
             />
             <p className="max-w-sm font-serif text-base italic leading-relaxed text-[var(--cream)]/80">
-              Devised in Japan. Rooted in India.
+              Devised in Japan. Proudly Crafted in India.
             </p>
             <p className="max-w-xs text-sm leading-relaxed tracking-wide text-[var(--cream)]/50">
               Honoring botanical wisdom to deliver professional, chemical-free permanent hair coverage and healthy, natural shine.
