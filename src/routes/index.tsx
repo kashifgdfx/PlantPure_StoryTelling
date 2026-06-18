@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { CartProvider, useCart, type Product } from "@/lib/cart";
 
-import hibiscusVideoAsset from "/reel3.mp4";
+import hibiscusVideoAsset from "/about.mp4";
 
 import productColorKit from "/image-kit.png";
 import productJojoba from "/flower-oil.png";
@@ -39,7 +39,7 @@ import Cervical from "/Cervical-image.png";
 
 import logo from "/logo.png";
 
-import heroVideoAsset from "/hero-reel.mp4";
+import heroVideoAsset from "/Hero.mp4";
 
 export const Route = createFileRoute("/")({
   head: () => ({
