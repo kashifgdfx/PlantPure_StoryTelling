@@ -11,8 +11,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { CartProvider, useCart, type Product } from "@/lib/cart";
 
-import heroImg from "@/assets/heroImg.jpg";
-import storyImg from "@/assets/storyImg.jpg";
 import hibiscusVideoAsset from "/reel3.mp4";
 
 import productColorKit from "/image-kit.png";
