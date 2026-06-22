@@ -2,11 +2,19 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 
 export type Product = {
   id: string;
+  category: string;
   name: string;
+  tagline: string;
+  description: string;
+  benefits: string[];
+  ingredients: string[];
+  sku: string;
+
   price: number;
   originalPrice?: number;
+
   image: string;
-  tagline: string;
+
   rating: number;
   reviews: number;
 };

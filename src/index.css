@@ -9,6 +9,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -28,10 +29,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* brand theme tokens */
   --color-cream: var(--cream);
   --color-sage: var(--sage);
   --color-forest: var(--forest);
   --color-terracotta: var(--terracotta);
+
   --font-serif: "Fraunces", "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -39,50 +43,89 @@
 :root {
   --radius: 0.75rem;
 
-  --cream: oklch(0.985 0.012 85);
-  --sage: oklch(0.68 0.05 135);
-  --forest: oklch(0.27 0.04 145);
-  --terracotta: oklch(0.66 0.11 40);
+  /* PlantPure green palette */
+  --cream: #fbfcef;
+  --sage: #bad655;        /* light leaf green */
+  --forest: #17a85c;      /* main brand green */
+  --forest-deep: #0f8e4e; /* dark green for headings/text */
+  --forest-soft: #eaf7ef; /* soft green bg */
+  --olive-soft: #f2f8dd;  /* pale section bg */
 
   --background: var(--cream);
-  --foreground: var(--forest);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--forest);
-  --popover: var(--cream);
-  --popover-foreground: var(--forest);
+  --foreground: var(--forest-deep);
+  --card: #ffffff;
+  --card-foreground: var(--forest-deep);
+
+  --popover: #ffffff;
+  --popover-foreground: var(--forest-deep);
+
   --primary: var(--forest);
-  --primary-foreground: var(--cream);
-  --secondary: oklch(0.93 0.02 130);
-  --secondary-foreground: var(--forest);
-  --muted: oklch(0.94 0.012 90);
-  --muted-foreground: oklch(0.45 0.025 145);
-  --accent: var(--terracotta);
-  --accent-foreground: var(--cream);
-  --destructive: oklch(0.58 0.21 27);
-  --destructive-foreground: oklch(0.99 0.003 248);
-  --border: oklch(0.27 0.04 145 / 8%);
-  --input: oklch(0.27 0.04 145 / 12%);
-  --ring: var(--sage);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--olive-soft);
+  --secondary-foreground: var(--forest-deep);
+
+  --muted: #f5f9ea;
+  --muted-foreground: #5f8f6e;
+
+  --accent: var(--sage);
+  --accent-foreground: var(--forest-deep);
+
+  --destructive: #dc4d4d;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(23, 168, 92, 0.14);
+  --input: rgba(23, 168, 92, 0.1);
+  --ring: rgba(23, 168, 92, 0.28);
 }
 
 .dark {
-  --background: var(--forest);
-  --foreground: var(--cream);
+  --background: #0f1511;
+  --foreground: #eef6e8;
+
+  --card: #161d18;
+  --card-foreground: #eef6e8;
+
+  --popover: #161d18;
+  --popover-foreground: #eef6e8;
+
+  --primary: #30bf72;
+  --primary-foreground: #0f1511;
+
+  --secondary: #1d2821;
+  --secondary-foreground: #eef6e8;
+
+  --muted: #1a231d;
+  --muted-foreground: #a7c9ae;
+
+  --accent: #dae8a9;
+  --accent-foreground: #0f1511;
+
+  --destructive: #ef5b5b;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(48, 191, 114, 0.12);
+  --input: rgba(48, 191, 114, 0.1);
+  --ring: rgba(48, 191, 114, 0.35);
 }
+
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+
   h1, h2, h3, h4, h5 {
     font-family: var(--font-serif);
     letter-spacing: -0.01em;
@@ -92,101 +135,3 @@
 @utility font-serif {
   font-family: var(--font-serif);
 }
-
-@keyframes aura-fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@utility animate-fade-up {
-  animation: aura-fade-up 0.9s cubic-bezier(0.19, 1, 0.22, 1) both;
-}
-
-@keyframes leaf-float {
-  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%  { transform: translate3d(20px, -30px, 0) rotate(12deg); }
-  100% { transform: translate3d(-15px, -60px, 0) rotate(-8deg); opacity: 0; }
-}
-
-@keyframes leaf-sway {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50%      { transform: translateY(-12px) rotate(6deg); }
-}
-
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes reveal-up {
-  from { opacity: 0; transform: translateY(40px); filter: blur(6px); }
-  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-@utility animate-leaf-sway {
-  animation: leaf-sway 6s ease-in-out infinite;
-}
-
-@utility animate-leaf-float {
-  animation: leaf-float 14s ease-in-out infinite;
-}
-
-@utility animate-reveal {
-  animation: reveal-up 1s cubic-bezier(0.19, 1, 0.22, 1) both;
-}
-
-@utility animate-shimmer {
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--sage) 25%, transparent), transparent);
-  background-size: 200% 100%;
-  animation: shimmer 4s linear infinite;
-}
-
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), transform 1s cubic-bezier(0.19, 1, 0.22, 1);
-  will-change: opacity, transform;
-}
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes ken-burns {
-  0%   { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
-}
-@utility animate-ken-burns {
-  animation: ken-burns 18s ease-in-out infinite alternate;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@utility animate-marquee {
-  animation: marquee 38s linear infinite;
-}
-
-@keyframes soft-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--sage) 35%, transparent); }
-  50%      { box-shadow: 0 0 0 18px color-mix(in oklab, var(--sage) 0%, transparent); }
-}
-@utility animate-soft-pulse {
-  animation: soft-pulse 2.6s ease-out infinite;
-}
-
-.tilt-card {
-  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.6s;
-}
-.tilt-card:hover {
-  transform: perspective(1200px) rotateX(2deg) rotateY(-4deg) translateY(-6px);
-}
-
-.stagger-1 { transition-delay: 0.08s; }
-.stagger-2 { transition-delay: 0.18s; }
-.stagger-3 { transition-delay: 0.28s; }
-.stagger-4 { transition-delay: 0.38s; }
-.stagger-5 { transition-delay: 0.48s; }
-.stagger-6 { transition-delay: 0.58s; }
-

@@ -25,17 +25,10 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { CartProvider, useCart, type Product } from "@/lib/cart";
+import { INGREDIENTS } from "../data/ingredients";
+import { PRODUCTS } from "../data/products";
 
 import hibiscusVideoAsset from "/about.mp4";
-
-import productColorKit from "/image-kit.png";
-import productJojoba from "/flower-oil.png";
-import productShampoo from "/hair-cleanser.jpg";
-
-import productMoringa from "/morninga-oil.jpg";
-import productColorSecure from "/hair-cleanser2.jpg";
-import productHibiscusOil from "/seed-oil.jpg";
-import Cervical from "/Cervical-image.png";
 
 import logo from "/logo.png";
 
@@ -65,76 +58,6 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const PRODUCTS: Product[] = [
-  {
-    id: "color-kit",
-    name: "Natural Hair Coloring Kit",
-    tagline: "Henna Powder, Indigo Powder, Hibiscus Oil",
-    price: 900,
-    image: productColorKit,
-    rating: 5,
-    reviews: 128,
-  },
-  {
-    id: "cleansing-cleanser",
-    name: "Cleansing & Nourishing Hair Cleanser",
-    tagline: "Rosemary, Saw Palmetto, Hibiscus",
-    price: 340,
-    originalPrice: 680,
-    image: productShampoo,
-    rating: 5,
-    reviews: 74,
-  },
-  {
-    id: "color-secure-cleanser",
-    name: "Color Secure Hair Cleanser",
-    tagline: "Rosemary, Saw Palmetto, Hibiscus",
-    price: 340,
-    originalPrice: 680,
-    image: productColorSecure,
-    rating: 5,
-    reviews: 52,
-  },
-  {
-    id: "jojoba",
-    name: "Hibiscus Flower Oil",
-    tagline:
-      "Hibiscus Flower Extract, Black Sesame Seed Oil, Fenugreek Seed Extract, Rose Oil",
-    price: 680,
-    image: productJojoba,
-    rating: 5,
-    reviews: 84,
-  },
-  {
-    id: "moringa",
-    name: "Organic Cold-Pressed Jojoba Seed Oil",
-    tagline: "100% Pure Cold-Pressed Jojoba Oil",
-    price: 375,
-    image: productMoringa,
-    rating: 5,
-    reviews: 61,
-  },
-  {
-    id: "hibiscus-oil",
-    name: "Moringa Oil",
-    tagline: "Cold-Pressed Moringa Oil",
-    price: 350,
-    image: productHibiscusOil,
-    rating: 5,
-    reviews: 88,
-  },
-
-  {
-    id: "hibiscus-oil",
-    name: "Cervical & back Pain Oil",
-    tagline: "Herbal Oil",
-    price: 680,
-    image: Cervical,
-    rating: 5,
-    reviews: 88,
-  },
-];
-
 type Ingredient = {
   id: string;
   name: string;
@@ -145,168 +68,23 @@ type Ingredient = {
   benefits: string[];
 };
 
-const INGREDIENTS: Ingredient[] = [
-  {
-    id: "hibiscus",
-    name: "Hibiscus",
-    latin: "Hibiscus rosa-sinensis",
-    origin: "Sourced from Kerala, India",
-    short: "The botanical alternative to synthetic hair dye.",
-    long: "Hibiscus is rich in anthocyanins, natural pigments that gently stain hair shafts a warm copper-red — a centuries-old practice in South Asian beauty rituals. It also contains amino acids that strengthen follicles, reduce breakage and stimulate fresh growth.",
-    benefits: [
-      "Natural red pigment",
-      "Strengthens follicles",
-      "Conditions the scalp",
-      "Rich in antioxidants",
-    ],
-  },
-  {
-    id: "moringa",
-    name: "Moringa",
-    latin: "Moringa oleifera",
-    origin: "Sourced from Tamil Nadu, India",
-    short: "The miracle tree — 92 nutrients in a single leaf.",
-    long: "Moringa is one of the most nutrient-dense plants on earth: vitamins A, C and E, calcium, iron and 18 amino acids. We cold-press the seeds for a feather-light oil that protects against pollution and restores the scalp's lipid barrier.",
-    benefits: [
-      "Detoxifies scalp",
-      "Anti-pollution shield",
-      "Restores moisture",
-      "Calms inflammation",
-    ],
-  },
-  {
-    id: "jojoba",
-    name: "Jojoba Oil",
-    latin: "Simmondsia chinensis",
-    origin: "Cold-pressed in Arizona",
-    short: "The oil that mirrors your skin's own sebum.",
-    long: "Technically a liquid wax, jojoba's molecular structure is nearly identical to human sebum — which is why it absorbs without residue and helps regulate oil production. It carries our active botanicals deep into the hair shaft.",
-    benefits: [
-      "Mimics natural sebum",
-      "Non-comedogenic",
-      "Balances oil",
-      "Deep hydration",
-    ],
-  },
-  {
-    id: "amla",
-    name: "Amla",
-    latin: "Phyllanthus emblica",
-    origin: "Wild-harvested, Uttarakhand",
-    short: "Ayurveda's oldest answer to greying hair.",
-    long: "Amla — Indian gooseberry — contains 20× more vitamin C than an orange. Used in Ayurvedic hair tonics for over 2,000 years to darken hair naturally, delay greying and add a mirror-like shine.",
-    benefits: [
-      "Delays greying",
-      "Adds natural shine",
-      "Strengthens roots",
-      "Vitamin C rich",
-    ],
-  },
-  {
-    id: "sea-buckthorn",
-    name: "Sea Buckthorn",
-    latin: "Hippophae rhamnoides",
-    origin: "Wild-harvested, Himalayan foothills",
-    short: "The orange berry with 12× the vitamin C of an orange.",
-    long: "Sea buckthorn berries contain a rare omega-7 fatty acid that repairs the scalp barrier, restores elasticity to brittle strands, and revives lifeless hair. Cold-pressed at low temperature to preserve its deep amber carotenoids.",
-    benefits: [
-      "Omega-7 rich",
-      "Repairs split ends",
-      "Revives shine",
-      "Antioxidant powerhouse",
-    ],
-  },
-  {
-    id: "sesame",
-    name: "Sesame Seed Oil",
-    latin: "Sesamum indicum",
-    origin: "Cold-pressed in Tamil Nadu",
-    short: "Ayurveda's original 'taila' — the mother of hair oils.",
-    long: "Used for over 5,000 years in Ayurvedic abhyanga rituals, sesame oil penetrates all three layers of the hair shaft. Naturally rich in sesamin and vitamin E, it nourishes the follicle, calms the scalp, and acts as a natural UV shield.",
-    benefits: [
-      "Deeply penetrating",
-      "Natural UV shield",
-      "Strengthens roots",
-      "Anti-greying",
-    ],
-  },
-  {
-    id: "brahmi",
-    name: "Brahmi",
-    latin: "Bacopa monnieri",
-    origin: "Wetlands of Kerala",
-    short: "The herb of memory — and of luxurious, thick hair.",
-    long: "Brahmi increases blood flow to hair follicles, calms an inflamed scalp, and is traditionally infused into warm oils to thicken thinning hair and reduce stress-related shedding.",
-    benefits: [
-      "Thickens hair",
-      "Reduces shedding",
-      "Calms scalp",
-      "Improves circulation",
-    ],
-  },
-  {
-    id: "rosemary",
-    name: "Rosemary",
-    latin: "Salvia rosmarinus",
-    origin: "Steam-distilled in the Mediterranean",
-    short: "Clinically proven to rival minoxidil — without the side effects.",
-    long: "A 2015 trial showed rosemary essential oil matches 2% minoxidil for hair regrowth over six months. Its carnosic acid stimulates dormant follicles and refreshes a tired, oily scalp.",
-    benefits: [
-      "Stimulates growth",
-      "Awakens follicles",
-      "Balances scalp",
-      "Cooling aromatherapy",
-    ],
-  },
-  {
-    id: "castor",
-    name: "Castor",
-    latin: "Ricinus communis",
-    origin: "Pressed in Gujarat",
-    short: "The thick, slow oil that builds back the edges.",
-    long: "Castor oil is uniquely rich in ricinoleic acid, a fatty acid that boosts scalp circulation and locks in moisture. The traditional treatment for hairline regrowth, thicker brows, and stronger lashes.",
-    benefits: [
-      "Rebuilds edges",
-      "Locks in moisture",
-      "Anti-fungal",
-      "Reduces breakage",
-    ],
-  },
-  {
-    id: "argan",
-    name: "Argan",
-    latin: "Argania spinosa",
-    origin: "Hand-pressed in Morocco",
-    short: "Liquid gold of the Berber women.",
-    long: "Cold-pressed from the kernels of the Moroccan argan tree, this golden oil is exceptionally high in vitamin E and squalene. It softens frizz, restores elasticity and gives a non-greasy mirror finish.",
-    benefits: [
-      "Tames frizz",
-      "Mirror shine",
-      "Vitamin E rich",
-      "Non-greasy finish",
-    ],
-  },
-];
-
 function HomePage() {
   return (
-    <CartProvider>
-      <div className="min-h-screen bg-background text-foreground">
-        <Nav />
-        <ChapterNav />
-        <Hero />
-        <Marquee />
-        <Chapters />
-        <Story />
-        <Ritual />
-        <Glossary />
-        <Products />
-        <Testimonial />
-        <TrustBadges />
-        <Footer />
-        <CartDrawer />
-      </div>
-    </CartProvider>
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <ChapterNav />
+      <Hero />
+      <Marquee />
+      <Chapters />
+      <Story />
+      <Ritual />
+      <Glossary />
+      <Products />
+      <Testimonial />
+      <TrustBadges />
+      <Footer />
+      <CartDrawer />
+    </div>
   );
 }
 
@@ -321,6 +99,7 @@ function ChapterNav() {
     { id: "shop", num: "09", label: "Apothecary" },
   ];
   const [active, setActive] = useState("hero");
+  const navigate = useNavigate();
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -461,7 +240,7 @@ function Nav() {
             alt="PlantPure Natural"
             width={160}
             height={48}
-            className="h-10 w-auto md:h-12"
+            className="h-13 w-auto md:h-14"
           />
         </a>
         <div className="hidden justify-center gap-10 text-[11px] font-medium uppercase tracking-[0.18em] md:flex">
@@ -533,7 +312,7 @@ function Hero() {
             <span className="italic text-[var(--sage)]">Coverage.</span> Healthy
             Shine.
           </h1>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-foreground/70">
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-gray-700">
             A formulation devised in Japan, perfected in India — PlantPure is
             botanical hair colour and oil ritual that delivers salon-grade
             results without a single drop of chemistry.
@@ -542,7 +321,7 @@ function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#shop"
-              className="inline-flex items-center gap-3 rounded-full bg-foreground px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-background shadow-xl shadow-foreground/10 transition-colors hover:bg-[var(--terracotta)]"
+              className="inline-flex items-center gap-3 rounded-full bg-foreground px-9 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-background shadow-xl shadow-foreground/10 transition-colors hover:bg-[#bad655]"
             >
               Shop the Collection
             </a>
@@ -573,7 +352,7 @@ function Hero() {
               Live botanicals
             </div>
           </div>
-          <div className="absolute -bottom-6 -left-4 hidden max-w-[260px] rounded-2xl bg-[var(--terracotta)] p-6 text-[var(--cream)] shadow-2xl shadow-foreground/20 md:block lg:-left-8 lg:p-7">
+          <div className="absolute -bottom-6 -left-4 hidden max-w-[260px] rounded-2xl bg-[#bad655] p-6 text-[var(--cream)] shadow-2xl shadow-foreground/20 md:block lg:-left-8 lg:p-7">
             <p className="font-serif text-base italic leading-snug">
               "Covers my greys, calmed my scalp, gave me back the bounce."
             </p>
@@ -901,7 +680,7 @@ function Testimonial() {
               className={`h-1.5 transition-all duration-500 rounded-full ${
                 idx === activeIndex
                   ? "w-6 bg-[var(--terracotta)]"
-                  : "w-1.5 bg-[var(--terracotta)]/30 hover:bg-[var(--terracotta)]/60"
+                  : "w-1.5 bg-[var(--terracotta)]/30 hover:bg-[var(--sage)] hover:text-[var(--forest-deep)]/60"
               }`}
               aria-label={`Go to testimonial ${idx + 1}`}
             />
@@ -1052,7 +831,7 @@ function Glossary() {
     </section>
   );
 }
-
+import { Link } from "@tanstack/react-router";
 function Products() {
   const { add } = useCart();
   return (
@@ -1061,20 +840,21 @@ function Products() {
       className="bg-[var(--sage)]/8 px-5 py-24 md:px-8 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6 md:mb-20">
-          <div>
-            <span className="text-[11px] font-semibold uppercase italic tracking-[0.3em] text-[var(--terracotta)]">
-              The Apothecary
-            </span>
-            <h2 className="mt-4 font-serif text-4xl md:text-5xl">
-              Curated Essentials
-            </h2>
-          </div>
-          <p className="max-w-xs text-sm text-foreground/60">
-            Clinically tested. Botanically perfected. Made in small batches in
-            our garden lab.
-          </p>
-        </div>
+       <div className="mx-auto mb-16 max-w-3xl text-center md:mb-20">
+  <span className="text-[11px] font-semibold uppercase italic tracking-[0.3em] text-[var(--terracotta)]">
+    The Apothecary
+  </span>
+
+  <h2 className="mt-4 font-serif text-4xl text-black md:text-5xl">
+    Curated Essentials
+  </h2>
+
+  <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-600">
+    Clinically tested. Botanically perfected. Made in small batches in our
+    garden lab. Explore our carefully crafted botanical products designed to
+    nourish, restore and elevate your daily wellness ritual.
+  </p>
+</div>
         <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCTS.map((p, idx) => (
             <Reveal
@@ -1083,28 +863,42 @@ function Products() {
               delay={(idx % 4) + 1}
               className="group tilt-card"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-card">
-                <img
-                  src={p.image}
-                  alt={p.name}
-                  width={800}
-                  height={1024}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <button
-                  onClick={() => add(p)}
-                  className="absolute bottom-4 left-4 right-4 translate-y-14 rounded-full bg-foreground py-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-background opacity-0 transition-all duration-300 hover:bg-[var(--terracotta)] group-hover:translate-y-0 group-hover:opacity-100"
-                >
-                  Add to Cart
-                </button>
-              </div>
+              <Link
+                to="/product/$productId"
+                params={{ productId: p.id }}
+                className="block"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-card">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    width={800}
+                    height={1024}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+
+              <button
+                onClick={() => add(p)}
+                className="mt-4 w-full rounded-full bg-foreground py-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-background transition-all duration-300 hover:bg-[var(--sage)] hover:text-[var(--forest-deep)]"
+              >
+                Add to Cart
+              </button>
+
               <div className="mt-5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="truncate font-serif text-lg">{p.name}</h3>
-                  <p className="mt-0.5 text-xs italic text-foreground/50">
+                  <Link to="/product/$productId" params={{ productId: p.id }}>
+                    <h3 className="truncate font-serif text-lg  text-black transition-colors hover:text-gray-700">
+                      {p.name}
+                    </h3>
+                  </Link>
+
+                  <p className="mt-0.5 text-xs italic text-gray-500">
                     {p.tagline}
                   </p>
+
                   <div className="mt-2 flex items-center gap-1.5">
                     <div className="flex gap-0.5">
                       {Array.from({ length: 5 }).map((_, i) => (
@@ -1119,18 +913,21 @@ function Products() {
                         />
                       ))}
                     </div>
+
                     <span className="text-[10px] text-foreground/50">
                       ({p.reviews})
                     </span>
                   </div>
                 </div>
+
                 <div className="shrink-0 text-right">
                   {p.originalPrice && (
-                    <div className="text-[11px] text-foreground/40 line-through">
+                    <div className="text-[11px] text-gray-500 line-through">
                       ₹{p.originalPrice}
                     </div>
                   )}
-                  <span className="font-medium">₹{p.price}</span>
+
+                  <span className="text-gray-500 font-medium">₹{p.price}</span>
                 </div>
               </div>
             </Reveal>
@@ -1187,9 +984,65 @@ function TrustBadges() {
 
 function Footer() {
   return (
-    <footer className="relative bg-foreground px-5 py-20 text-[var(--cream)]/60 md:px-8 md:py-28">
+    <footer className="relative overflow-hidden bg-foreground px-5 py-20 text-[var(--cream)] md:px-8 md:py-28">
+      {/* Decorative background layers */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-[-8%] top-[-10%] h-72 w-72 rounded-full bg-[var(--sage)]/10 blur-3xl" />
+        <div className="absolute right-[-6%] top-[10%] h-80 w-80 rounded-full bg-[var(--sage)]/8 blur-3xl" />
+        <div className="absolute bottom-[-20%] left-1/3 h-72 w-72 rounded-full bg-[var(--sage)]/8 blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_28%,transparent_72%,rgba(255,255,255,0.02))]" />
+      </div>
+
       {/* Structural layout wrapper */}
-      <div className="mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-7xl">
+        {/* Premium top CTA band */}
+        {/* <div className="mb-16 overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] backdrop-blur-sm">
+          <div className="grid grid-cols-1 gap-8 px-6 py-8 md:grid-cols-12 md:px-8 md:py-9">
+            <div className="md:col-span-7">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--sage)]/25 bg-[var(--sage)]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--sage)]">
+                Botanical Hair Rituals
+              </div>
+
+              <h3 className="max-w-2xl font-serif text-2xl leading-tight text-[var(--cream)] md:text-3xl">
+                Join the PlantPure circle for botanical care insights, early
+                product access, and elevated hair rituals.
+              </h3>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--cream)]/60">
+                Thoughtfully formulated hair color care, ingredient education,
+                and seasonal beauty notes—crafted for a premium natural care
+                experience.
+              </p>
+            </div>
+
+            <div className="md:col-span-5">
+              <form
+                onSubmit={(e) => e.preventDefault()}
+                className="rounded-2xl border border-white/10 bg-black/10 p-3 backdrop-blur-sm"
+              >
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    className="h-12 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/30 focus:border-[var(--sage)]/55"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex h-12 items-center justify-center rounded-xl bg-[var(--sage)] px-5 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#bad655]"
+                  >
+                    Subscribe
+                  </button>
+                </div>
+                <p className="mt-3 text-xs leading-6 text-[var(--cream)]/42">
+                  No spam. Only launches, botanical updates, and exclusive
+                  PlantPure notes.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div> */}
+
         <div className="grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-12">
           {/* Brand Presentation Column */}
           <div className="space-y-6 md:col-span-5">
@@ -1201,13 +1054,29 @@ function Footer() {
               loading="lazy"
               className="h-12 w-auto brightness-0 invert opacity-95 transition-opacity hover:opacity-100"
             />
-            <p className="max-w-sm font-serif text-base italic leading-relaxed text-[var(--cream)]/80">
+
+            <p className="max-w-sm font-serif text-lg italic leading-relaxed text-[var(--cream)]/85">
               Devised in Japan. Proudly Crafted in India.
             </p>
-            <p className="max-w-xs text-sm leading-relaxed tracking-wide text-[var(--cream)]/50">
+
+            <p className="max-w-md text-sm leading-7 tracking-wide text-[var(--cream)]/55">
               Honoring botanical wisdom to deliver professional, chemical-free
-              permanent hair coverage and healthy, natural shine.
+              permanent hair coverage, healthier strands, and a naturally
+              elevated self-care ritual.
             </p>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              {["Ammonia Free", "Botanical Blend", "Salon Inspired"].map(
+                (tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium tracking-wide text-[var(--cream)]/72"
+                  >
+                    {tag}
+                  </span>
+                ),
+              )}
+            </div>
           </div>
 
           {/* Quick Navigation Links Column */}
@@ -1220,13 +1089,14 @@ function Footer() {
                 { label: "Our Story", href: "#story" },
                 { label: "Ingredients Library", href: "#glossary" },
                 { label: "Shop Botanicals", href: "#shop" },
+                { label: "Hair Ritual Guide", href: "#rituals" },
               ].map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="group flex items-center gap-1 transition-colors duration-300 hover:text-[var(--cream)]"
+                    className="group flex items-center gap-2 text-[var(--cream)]/60 transition-colors duration-300 hover:text-[var(--sage)]"
                   >
-                    <span className="h-[1px] w-0 bg-[var(--sage)] transition-all duration-300 group-hover:w-3" />
+                    <span className="h-[1px] w-0 bg-[var(--sage)] transition-all duration-300 group-hover:w-4" />
                     <span>{link.label}</span>
                   </a>
                 </li>
@@ -1234,12 +1104,12 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Interactive Newsletter Engagement Column */}
+          {/* Interactive Newsletter / Contact Column */}
           <div className="md:col-span-4">
             <h5 className="mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]">
               Join the Movement
             </h5>
-            <p className="mb-6 text-xs leading-relaxed text-[var(--cream)]/50">
+            <p className="mb-6 max-w-sm text-xs leading-relaxed text-[var(--cream)]/50">
               Subscribe to unlock early botanical updates, masterclasses, and
               seasonal hair rituals.
             </p>
@@ -1256,12 +1126,18 @@ function Footer() {
               />
               <button
                 type="submit"
-                className="ml-2 flex size-8 items-center justify-center rounded-full bg-[var(--cream)]/5 text-xs text-[var(--cream)] transition-all duration-300 hover:scale-105 hover:bg-[var(--sage)] hover:text-foreground"
+                className="ml-2 flex size-9 items-center justify-center rounded-full bg-white/5 text-sm text-[var(--cream)] transition-all duration-300 hover:scale-105 hover:bg-[var(--sage)] hover:text-foreground"
                 aria-label="Subscribe"
               >
                 →
               </button>
             </form>
+
+            <div className="mt-8 space-y-3 text-sm text-[var(--cream)]/55">
+              <p>hello@plantpure.com</p>
+              <p>+91 00000 00000</p>
+              <p>India · Botanical Hair Wellness Studio</p>
+            </div>
           </div>
         </div>
 
@@ -1271,18 +1147,24 @@ function Footer() {
             © 2026 PlantPure Naturals. Pure. Powerful. Naturally Beautiful.
           </div>
 
-          <div className="flex gap-6 text-[10px] font-bold uppercase tracking-[0.15em]">
+          <div className="flex flex-wrap gap-6 text-[10px] font-bold uppercase tracking-[0.15em]">
             <a
               href="#privacy"
-              className="transition-colors hover:text-[var(--terracotta)]"
+              className="text-[var(--cream)]/50 transition-colors hover:text-[var(--sage)]"
             >
               Privacy Policy
             </a>
             <a
               href="#terms"
-              className="transition-colors hover:text-[var(--terracotta)]"
+              className="text-[var(--cream)]/50 transition-colors hover:text-[var(--sage)]"
             >
               Terms of Service
+            </a>
+            <a
+              href="#cookies"
+              className="text-[var(--cream)]/50 transition-colors hover:text-[var(--sage)]"
+            >
+              Cookie Policy
             </a>
           </div>
         </div>
@@ -1290,9 +1172,11 @@ function Footer() {
     </footer>
   );
 }
+import { useNavigate } from "@tanstack/react-router";
 
 function CartDrawer() {
   const { items, isOpen, setOpen, setQty, remove, subtotal } = useCart();
+  const navigate = useNavigate();
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent
@@ -1315,7 +1199,7 @@ function CartDrawer() {
               </p>
               <Button
                 onClick={() => setOpen(false)}
-                className="mt-8 rounded-full bg-foreground px-8 text-[11px] uppercase tracking-[0.2em] text-background hover:bg-[var(--terracotta)]"
+                className="mt-8 rounded-full bg-foreground px-8 text-[11px] uppercase tracking-[0.2em] text-background hover:bg-[var(--sage)] hover:text-[var(--forest-deep)]"
               >
                 Start shopping
               </Button>
@@ -1388,7 +1272,10 @@ function CartDrawer() {
                 ₹{subtotal.toFixed(0)}
               </span>
             </div>
-            <Button className="h-12 w-full rounded-full bg-foreground text-[11px] uppercase tracking-[0.2em] text-background hover:bg-[var(--terracotta)]">
+            <Button
+              onClick={() => navigate({ to: "/checkout" })}
+              className="h-12 w-full rounded-full bg-foreground text-[11px] uppercase tracking-[0.2em] text-background hover:bg-[var(--sage)] hover:text-[var(--forest-deep)]"
+            >
               Begin Checkout
             </Button>
             <p className="mt-4 text-center text-[10px] uppercase tracking-[0.18em] text-foreground/40">
